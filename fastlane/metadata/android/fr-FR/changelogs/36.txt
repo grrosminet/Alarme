@@ -1,0 +1,1 @@
+Enregistrement automatique des traces de diagnostic sur le téléphone. Ajout du menu « Partager les traces de diagnostic » pour transmettre le fichier après un essai sans ordinateur connecté.

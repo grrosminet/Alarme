@@ -1,0 +1,1 @@
+Rétablissement expérimental de la Presentation sur l’écran externe du Z Flip5, sans dépendre de la disponibilité du mode double écran Jetpack. Progression et luminosité maintenues pendant la pause de l’activité principale ; nettoyage des fenêtres et écouteurs à la fin de l’alarme.

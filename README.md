@@ -4,9 +4,18 @@ Alarme est une application Android de réveil avec des alarmes récurrentes,
 des restrictions liées aux calendriers et des périodes de vacances. Elle propose
 notamment une sonnerie progressive, des vibrations et une simulation d’aube.
 
-L’application prend aussi en charge l’écran externe des Samsung Galaxy Z Flip.
-Cette prise en charge pourrait fonctionner sur d’autres téléphones pliables à
-clapet, mais leur compatibilité n’a pas été testée.
+L’application peut afficher l’alarme et la simulation d’aube sur l’écran
+externe du Galaxy Z Flip5 (SM-F731) fermé. Lorsque la fenêtre `Presentation`
+est refusée, elle ouvre une activité dédiée sur l’écran externe, après
+vérification de l’autorisation système. Ce fonctionnement a été validé par
+l’utilisateur sous Android 17 / One UI 9 avec la v39.
+
+À l’ouverture de l’application sous Android 14 ou supérieur, Alarme vérifie
+l’autorisation des alertes plein écran. Si elle manque, un dialogue permet
+d’ouvrir directement le réglage Android pour l’activer. Le contrôle est répété
+au retour des paramètres et lors des ouvertures suivantes. L’enregistrement
+et le partage des traces de diagnostic des versions de test ont été retirés
+en v40 ; les anciens fichiers générés sur le téléphone sont supprimés.
 
 ## Captures d’écran
 

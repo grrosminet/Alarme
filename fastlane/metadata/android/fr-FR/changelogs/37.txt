@@ -1,0 +1,1 @@
+Demande d’affichage immédiat de la notification de sonnerie pour éviter son report par Android. Diagnostics étendus sur les écrans et la disponibilité du mode double écran. L’affichage de l’aube sur le Z Flip5 fermé reste à valider.

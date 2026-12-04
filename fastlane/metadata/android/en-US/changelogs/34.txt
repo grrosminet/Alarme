@@ -1,0 +1,1 @@
+Attempt to show the dawn simulation on the closed Galaxy Z Flip5 cover screen. Add logs to diagnose One UI display restrictions.

@@ -1,0 +1,1 @@
+Automatically save alarm diagnostic logs on the phone. Add a Share diagnostic log menu item to export the file after a test without a connected computer.

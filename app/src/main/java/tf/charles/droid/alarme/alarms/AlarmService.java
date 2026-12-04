@@ -16,8 +16,6 @@ import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationCompat;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import java.util.Calendar;
 import java.util.Locale;
 
@@ -68,22 +66,11 @@ public class AlarmService extends Service {
             boolean repeat = false;
             for (Jour j : Jour.values()) {
                 if (currentAlarm.getAlarme().isJourActif(j)) {
-                    String content;
-                    try {
-                        ObjectMapper mapper = new ObjectMapper();
-                        content = mapper.writeValueAsString(currentAlarm.getAlarme());
-                    }
-                    catch (Throwable t) {
-                        content = t.getMessage();
-                    }
-                    Log.i("AlmSvc", "Alarm content : " + content);
-                    Log.i("AlmSvc", "repeat on " + j);
                     repeat = true;
                     break;
                 }
             }
             if (!repeat) {
-                Log.i("AlmSvc", "no-repeat => disable");
                 currentAlarm.getAlarme().setActive(false);
                 AlarmUtils.storeAlarm(service, currentAlarm.getAlarme());
             }
@@ -103,6 +90,9 @@ public class AlarmService extends Service {
                 .setWhen(0)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setCategory(NotificationCompat.CATEGORY_ALARM)
+                // An alarm must not wait for Android's foreground-service
+                // notification deferral before its full-screen intent is handled.
+                .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
                 .setPriority(NotificationCompat.PRIORITY_MAX)
                 .setLocalOnly(true); // Se ferme au clic
 
@@ -113,12 +103,11 @@ public class AlarmService extends Service {
         else
             builder.setContentText(String.format(Locale.getDefault(), "%02d:%02d", currentAlarm.getAlarme().getHeure(), currentAlarm.getAlarme().getMinute()));
 
-        builder.setContentIntent(PendingIntent.getActivity(service,
-                1, AlarmActivity.createLaunchIntent(service), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
-
-        builder.setFullScreenIntent(PendingIntent.getActivity(service,
-                        1, AlarmActivity.createLaunchIntent(service), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT),
-                true);
+        Intent alarmIntent = AlarmActivity.createLaunchIntent(service);
+        PendingIntent alarmPendingIntent = PendingIntent.getActivity(service, 1, alarmIntent,
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        builder.setContentIntent(alarmPendingIntent);
+        builder.setFullScreenIntent(alarmPendingIntent, true);
 
         Intent renewIntent = new Intent(service, AlarmService.class);
         renewIntent.setAction(AlarmService.RENEW_ALARM_ACTION);
@@ -133,20 +122,17 @@ public class AlarmService extends Service {
         }
 
         try {
-            service.startActivity(AlarmActivity.createLaunchIntent(service));
+            service.startActivity(alarmIntent);
         }
-        catch (Throwable t) {
-            // ignore
+        catch (RuntimeException e) {
+            Log.w("AlmSvc", "Unable to launch alarm activity", e);
         }
     }
 
     private static synchronized void stopCurrentAlarm(Service service) {
         if (currentAlarm == null) {
-            Log.v("AlmSvc", "There is no current alarm to stop");
             return;
         }
-
-        Log.v("AlmSvc","AlarmService.stop");
 
         currentAlarm.stop();
         service.stopForeground(true /* removeNotification */);
@@ -158,10 +144,8 @@ public class AlarmService extends Service {
         super.onCreate();
     }
 
-
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        Log.i("AlmSvc", "AlarmService.onStartCommand() with " + intent);
         if (intent == null || intent.getAction() == null) {
             return Service.START_NOT_STICKY;
         }

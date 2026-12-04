@@ -1,0 +1,1 @@
+Tentative d’affichage de la simulation d’aube sur l’écran externe du Galaxy Z Flip5 fermé. Ajout de traces pour diagnostiquer les restrictions d’affichage de One UI.

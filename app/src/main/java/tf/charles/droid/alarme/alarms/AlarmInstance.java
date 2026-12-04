@@ -206,7 +206,6 @@ public class AlarmInstance {
                             float progress = (System.currentTimeMillis() - alarmStartTS) / 1000;
                             progress /= dureeVolProg;
 
-                            Log.i("Alarm", "volume progressif : " + progress);
                             player.setVolume(progress, progress);
 
                             if (progress < 1)

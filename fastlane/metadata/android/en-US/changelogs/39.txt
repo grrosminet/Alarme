@@ -1,0 +1,1 @@
+When Android rejects Presentation on the closed Flip5, try once to launch a dedicated activity directly on the cover display after checking system authorization. Log the launch result and actual display. Test version: automatic behavior still needs validation on One UI 9.

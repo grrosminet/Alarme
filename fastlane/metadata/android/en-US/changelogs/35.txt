@@ -1,0 +1,1 @@
+Remove experimental cover-display targeting introduced in v34. Restore the previous alarm launch behavior and add diagnostics for full-screen permissions and notifications.

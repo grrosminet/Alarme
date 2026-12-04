@@ -1,0 +1,4 @@
+- Correction de l’affichage du réveil et de la simulation d’aube sur l’écran externe du Galaxy Z Flip5 fermé, sous Android 17 / One UI 9.
+- Affichage immédiat de la notification de sonnerie.
+- Vérification de l’autorisation des alertes plein écran à l’ouverture et accès au réglage si elle manque.
+- Suppression des traces de diagnostic et de leur menu, avec nettoyage des anciens fichiers.

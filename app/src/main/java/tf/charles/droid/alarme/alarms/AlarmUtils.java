@@ -144,7 +144,6 @@ public class AlarmUtils {
 
         //noinspection unchecked,rawtypes
         String alarmJson = prefs.getString(String.valueOf(alarmId), null);
-        Log.i("AlmUtl", "Loading alarm " + alarmId + " from json " + alarmJson);
         ObjectMapper objectMapper = new ObjectMapper();
         try {
             return objectMapper.readValue(alarmJson, Alarme.class);

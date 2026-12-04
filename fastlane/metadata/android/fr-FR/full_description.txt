@@ -6,7 +6,7 @@ Fonctionnalités :
 
 - Éclairage de simulation d’aube pour accompagner le réveil.
 - Volume sonore progressif.
-- Prise en charge de l’écran externe des Samsung Galaxy Z Flip.
+- Affichage du réveil et de la simulation d’aube sur l’écran externe du Samsung Galaxy Z Flip5 fermé.
 - Répétition des alarmes selon les jours de la semaine.
 - Déclenchement ou désactivation d’une alarme selon les événements en cours dans un calendrier choisi.
 
@@ -14,4 +14,6 @@ Vos calendriers peuvent servir à définir des exceptions à votre routine. Par 
 
 Vous pouvez aussi faire l’inverse : autoriser une alarme à sonner uniquement lorsqu’un événement est en cours dans un calendrier particulier. Une façon d’adapter votre réveil à vos jours de travail ou à vos activités.
 
-La prise en charge de l’écran externe pourrait aussi fonctionner sur d’autres téléphones pliables à clapet, mais leur compatibilité n’a pas été testée.
+L’affichage sur l’écran externe du Galaxy Z Flip5 fermé a été testé sous Android 17 / One UI 9. La compatibilité avec les autres modèles de téléphones pliables à clapet n’a pas été vérifiée.
+
+Sous Android 14 ou supérieur, l’autorisation des alertes plein écran est nécessaire pour ouvrir automatiquement le réveil lorsque le téléphone est verrouillé. Alarme vérifie cette autorisation à l’ouverture et propose d’accéder directement au réglage Android si elle manque.

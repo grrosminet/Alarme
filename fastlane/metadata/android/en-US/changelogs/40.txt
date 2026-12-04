@@ -1,0 +1,4 @@
+- Fix alarm and sunrise simulation display on the closed Galaxy Z Flip5 cover screen under Android 17 / One UI 9.
+- Show the ringing notification immediately.
+- Check full-screen alert permission when opening the app and offer access to the setting if needed.
+- Remove diagnostic logging and its menu, and clean up old log files.

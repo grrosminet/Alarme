@@ -3,7 +3,6 @@ package tf.charles.droid.alarme.receivers;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.util.Log;
 import android.widget.Toast;
 
 import androidx.annotation.OptIn;
@@ -22,7 +21,6 @@ public class AlarmNotifBroadcastReceiver extends BroadcastReceiver {
     @OptIn(markerClass = ExperimentalWindowApi.class)
     @Override
     public void onReceive(Context context, Intent intent) {
-        Log.i("AlmNotBdcst", "AlarmNotifBroadcastReceiver @ " + System.currentTimeMillis());
 
         AlarmApp.getInstance().showAlarmNotification();
     }

@@ -34,6 +34,18 @@
         <activity android:name="tf.charles.droid.alarme.activities.ParametresAlarmeActivity" />
         <activity android:name="tf.charles.droid.alarme.activities.preferences.SettingsActivity" />
         <activity
+            android:name="tf.charles.droid.alarme.activities.CoverAlarmActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:label="@string/title_activity_alarm"
+            android:theme="@style/FullscreenTheme"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity="tf.charles.droid.alarme.cover"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+        <activity
             android:name="tf.charles.droid.alarme.activities.AlarmActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:label="@string/title_activity_alarm"
@@ -44,7 +56,6 @@
             android:showWhenLocked="true"
             android:turnScreenOn="true"
             android:excludeFromRecents="true"
-            android:noHistory="true"
             android:taskAffinity=""
             android:windowSoftInputMode="stateAlwaysHidden">
         </activity>

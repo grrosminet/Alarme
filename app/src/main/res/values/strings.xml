@@ -104,4 +104,9 @@
     <string name="play_store_notice_title">Availability on Google Play</string>
     <string name="play_store_notice_expand">Expand the warning</string>
     <string name="play_store_notice_collapse">Collapse the warning</string>
+    <string name="full_screen_permission_title">Allow full-screen alarms</string>
+    <string name="full_screen_permission_message">To show the alarm and dawn simulation when your phone is locked or folded, allow full-screen alerts for Alarm in the Android settings.</string>
+    <string name="full_screen_permission_allow">Open settings</string>
+    <string name="full_screen_permission_later">Later</string>
+    <string name="full_screen_settings_unavailable">Unable to open the setting. In Android settings, open Special app access, then Full-screen alerts and allow Alarm.</string>
 </resources>

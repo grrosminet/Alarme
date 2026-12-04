@@ -1,0 +1,1 @@
+Experimental restoration of the Flip5 cover-screen Presentation, independently of Jetpack dual-screen availability. Keep dawn rendering and brightness active while the inner-screen activity is paused; clean up display windows and listeners when the alarm ends.

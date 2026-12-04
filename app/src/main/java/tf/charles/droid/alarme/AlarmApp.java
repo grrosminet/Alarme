@@ -21,6 +21,7 @@ import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 
 import java.util.Calendar;
+import java.io.File;
 import java.util.List;
 import java.util.Locale;
 
@@ -62,6 +63,7 @@ public class AlarmApp extends Application {
         instance = this;
 
         super.onCreate();
+        removeLegacyDiagnosticFiles();
 
         if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.READ_CALENDAR) == PackageManager.PERMISSION_GRANTED) {
             registerCalendarsListener();
@@ -83,6 +85,25 @@ public class AlarmApp extends Application {
             NotificationChannelCompat channel = new NotificationChannelCompat.Builder(NOTIF_CHANNEL_ALARME_RINGING,
                     NotificationManagerCompat.IMPORTANCE_HIGH).setName("Alarme en cours").setDescription("Notifications d'alarme").setVibrationEnabled(false).setSound(null, null).build();
             notificationManager.createNotificationChannel(channel);
+        }
+    }
+
+    private void removeLegacyDiagnosticFiles() {
+        File[] obsoleteFiles = {
+                new File(getNoBackupFilesDir(), "alarm-traces.txt"),
+                new File(getNoBackupFilesDir(), "alarm-traces.txt.1"),
+                new File(getCacheDir(), "diagnostic-exports/alarme-traces.txt"),
+                new File(getCacheDir(), "diagnostic-exports")
+        };
+        for (File file : obsoleteFiles) {
+            // File.delete() removes the old export directory only if it is empty.
+            // Diagnostic cleanup must not prevent an alarm from starting.
+            try {
+                if (file.exists() && !file.delete()) {
+                    Log.w("AlmApp", "Unable to remove a legacy diagnostic file");
+                }
+            } catch (SecurityException ignored) {
+            }
         }
     }
 
@@ -117,7 +138,6 @@ public class AlarmApp extends Application {
         return nextAlarm;
     }
 
-
     public void updateAlarm() {
         Alarme nextAlarm = getNextAlarm();
 
@@ -137,7 +157,6 @@ public class AlarmApp extends Application {
             intent.putExtra(ALARM_ID, nextAlarm.getId());
             intent.setData(Uri.parse("alarm://" + nextAlarm.getId()));
             alarmIntent = PendingIntent.getBroadcast(this, 1, intent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-            Log.i("AlmApp", "Programmation de l'alarme " + nextAlarm.getId() + " pour " + nextAlarmCal.getTime() + " @ " + System.currentTimeMillis());
 
             intent = new Intent(this, ListeAlarmesActivity.class);
             intent.putExtra(ALARM_ID, nextAlarm.getId());
@@ -155,8 +174,6 @@ public class AlarmApp extends Application {
                 showAlarmNotification();
             else
                 mgr.setAndAllowWhileIdle(AlarmManager.RTC, notifTime, alarmNotifIntent);
-        } else {
-            Log.i("AlmApp", "Aucune alarme programmée");
         }
     }
 
@@ -215,13 +232,11 @@ public class AlarmApp extends Application {
         boolean repeat = false;
         for (Jour j : Jour.values()) {
             if (nextAlarm.isJourActif(j)) {
-                Log.i("AlmApp", "repeat on " + j);
                 repeat = true;
                 break;
             }
         }
         if (!repeat) {
-            Log.i("AlmApp", "no-repeat => disable");
             nextAlarm.setActive(false);
             AlarmUtils.storeAlarm(this, nextAlarm);
         }

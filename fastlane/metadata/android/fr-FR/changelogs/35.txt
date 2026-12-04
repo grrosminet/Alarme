@@ -1,0 +1,1 @@
+Retrait du ciblage expérimental de l’écran externe ajouté en v34. Rétablissement du lancement précédent de l’alarme et ajout de diagnostics sur les autorisations plein écran et les notifications.

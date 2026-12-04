@@ -111,4 +111,9 @@
     <string name="play_store_notice_title">Disponibilité sur Google Play</string>
     <string name="play_store_notice_expand">Agrandir l’avertissement</string>
     <string name="play_store_notice_collapse">Réduire l’avertissement</string>
+    <string name="full_screen_permission_title">Autoriser les alertes plein écran</string>
+    <string name="full_screen_permission_message">Pour afficher le réveil et la simulation d’aube lorsque le téléphone est verrouillé ou fermé, autorisez les alertes plein écran pour Alarme dans les paramètres Android.</string>
+    <string name="full_screen_permission_allow">Ouvrir les paramètres</string>
+    <string name="full_screen_permission_later">Plus tard</string>
+    <string name="full_screen_settings_unavailable">Impossible d’ouvrir ce réglage. Dans les paramètres Android, ouvrez Accès spécial, puis Alertes plein écran et autorisez Alarme.</string>
 </resources>

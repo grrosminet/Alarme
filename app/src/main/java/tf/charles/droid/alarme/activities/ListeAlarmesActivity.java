@@ -20,6 +20,11 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.core.app.NotificationManagerCompat;
+import androidx.lifecycle.ViewModel;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -43,9 +48,20 @@ import tf.charles.droid.alarme.alarms.AlarmService;
 public class ListeAlarmesActivity extends AppCompatActivity {
 
     private static final String STATE_BATTERY_WARNING_SHOWN = "battery_warning_shown";
+    private static final String STATE_FULL_SCREEN_SETTINGS_OPEN = "full_screen_settings_open";
     private static final String PLAY_STORE_NOTICE_PREFERENCES = "play_store_notice";
     private static final String PREF_PLAY_STORE_NOTICE_COLLAPSED = "collapsed";
     private boolean batteryWarningShown;
+    private FullScreenPermissionState fullScreenPermissionState;
+    private boolean fullScreenSettingsOpen;
+    private final ActivityResultLauncher<Intent> fullScreenSettingsLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> fullScreenSettingsOpen = false);
+
+    public static class FullScreenPermissionState extends ViewModel {
+        boolean promptShown;
+
+        public FullScreenPermissionState() { }
+    }
 
     private MaterialToolbar toolbar;
     private RecyclerView recyclerView;
@@ -61,6 +77,12 @@ public class ListeAlarmesActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         batteryWarningShown = savedInstanceState != null
                 && savedInstanceState.getBoolean(STATE_BATTERY_WARNING_SHOWN);
+        fullScreenPermissionState = new ViewModelProvider(this).get(FullScreenPermissionState.class);
+        fullScreenSettingsOpen = savedInstanceState != null
+                && savedInstanceState.getBoolean(STATE_FULL_SCREEN_SETTINGS_OPEN);
+        if (fullScreenSettingsOpen) {
+            fullScreenPermissionState.promptShown = true;
+        }
         setContentView(R.layout.activity_liste_alarmes);
 
         // Configurer la Toolbar
@@ -117,6 +139,15 @@ public class ListeAlarmesActivity extends AppCompatActivity {
         }
         this.alarmsListAdapter.loadAlarms();
         this.updateFabVacances();
+        // Read the system state each time; an installer may change the grant.
+        if (needsFullScreenPermission()) {
+            if (!fullScreenPermissionState.promptShown) {
+                showFullScreenPermissionDialog();
+                return;
+            }
+        } else {
+            fullScreenPermissionState.promptShown = false;
+        }
         if (!needsUnrestrictedBattery()) {
             batteryWarningShown = false;
         } else if (!batteryWarningShown) {
@@ -127,7 +158,53 @@ public class ListeAlarmesActivity extends AppCompatActivity {
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         outState.putBoolean(STATE_BATTERY_WARNING_SHOWN, batteryWarningShown);
+        outState.putBoolean(STATE_FULL_SCREEN_SETTINGS_OPEN, fullScreenSettingsOpen);
         super.onSaveInstanceState(outState);
+    }
+
+    @Override
+    protected void onStop() {
+        // Ask again on the next visit, while avoiding a loop when returning
+        // from the permission settings or recreating the Activity on rotation.
+        if (!isChangingConfigurations() && !fullScreenSettingsOpen) {
+            fullScreenPermissionState.promptShown = false;
+        }
+        super.onStop();
+    }
+
+    private boolean needsFullScreenPermission() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+                && !NotificationManagerCompat.from(this).canUseFullScreenIntent();
+    }
+
+    private void showFullScreenPermissionDialog() {
+        fullScreenPermissionState.promptShown = true;
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.full_screen_permission_title)
+                .setMessage(R.string.full_screen_permission_message)
+                .setPositiveButton(R.string.full_screen_permission_allow,
+                        (dialog, which) -> openFullScreenPermissionSettings())
+                .setNegativeButton(R.string.full_screen_permission_later, null)
+                .show();
+    }
+
+    private void openFullScreenPermissionSettings() {
+        if (!needsFullScreenPermission()) {
+            return;
+        }
+        fullScreenSettingsOpen = true;
+        try {
+            fullScreenSettingsLauncher.launch(new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,
+                    Uri.parse("package:" + getPackageName())));
+        } catch (ActivityNotFoundException | SecurityException e) {
+            try {
+                fullScreenSettingsLauncher.launch(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:" + getPackageName())));
+            } catch (ActivityNotFoundException | SecurityException fallbackError) {
+                fullScreenSettingsOpen = false;
+                Toast.makeText(this, R.string.full_screen_settings_unavailable, Toast.LENGTH_LONG).show();
+            }
+        }
     }
 
     private boolean isBackgroundRestricted() {

@@ -1,0 +1,1 @@
+Request immediate visibility of the ringing notification to avoid Android foreground-service notification deferral. Extend display and dual-screen availability diagnostics. Dawn display on the closed Z Flip5 still needs validation.

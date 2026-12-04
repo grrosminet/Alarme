@@ -1,0 +1,1 @@
+Si Android refuse la Presentation sur le Z Flip5 fermé, tentative unique d’ouverture directe d’une activité dédiée sur l’écran externe, après vérification de l’autorisation système. Ajout des traces du lancement et de l’écran réellement utilisé. Version de test : fonctionnement automatique à valider sur One UI 9.
